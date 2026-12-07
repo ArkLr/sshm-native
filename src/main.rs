@@ -1,9 +1,9 @@
-//! SSHM — native, GPU-rendered SSH manager.
-//!
-//! Stack:
-//!   * eframe/egui on wgpu (Vulkan / Metal / DX12) for the window and UI
-//!   * alacritty_terminal for VT parsing, the cell grid, scrollback and the PTY
-//!   * the system `ssh` binary running inside that PTY (swap for `russh` later)
+// SSHM GPU-rendered SSH manager.
+//
+// Stack:
+//   * eframe/egui on wgpu (Vulkan / Metal / DX12) for the window and UI
+//   * alacritty_terminal for VT parsing, the cell grid, scrollback and the PTY
+//   * the system `ssh` binary running inside that PTY (swap for `russh` later)
 
 mod app;
 mod config;

@@ -1,9 +1,9 @@
-//! Saved connections.
-//!
-//! Reads and writes `~/.config/sshm/connections.json`, the same file the CEF
-//! build uses, so your existing hosts show up in both apps. Fields this app
-//! does not understand yet (for example `password`) are kept in `extra` and
-//! written back unchanged, so saving here never drops data the CEF app needs.
+// Saved connections.
+//
+// Reads and writes `~/.config/sshm/connections.json`, the same file the CEF
+// build uses, so your existing hosts show up in both apps. Fields this app
+// does not understand yet (for example `password`) are kept in `extra` and
+// written back unchanged, so saving here never drops data the CEF app needs.
 
 use std::fs;
 use std::io::Write;
@@ -108,7 +108,9 @@ fn store_path() -> Option<PathBuf> {
 }
 
 pub fn load() -> Vec<Connection> {
-    let Some(path) = store_path() else { return Vec::new() };
+    let Some(path) = store_path() else {
+        return Vec::new();
+    };
     match fs::read_to_string(&path) {
         Ok(text) => serde_json::from_str(&text).unwrap_or_else(|e| {
             eprintln!("sshm: could not parse {}: {e}", path.display());
